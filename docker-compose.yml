@@ -1,0 +1,39 @@
+services:
+  mongo:
+    image: mongo:8
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+
+  livekit:
+    image: livekit/livekit-server
+    command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1
+    ports: ["7880:7880", "7881:7881", "7882:7882/udp"]
+
+  server:
+    build: ./server
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/meetspace
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET}
+      CLIENT_ORIGIN: http://localhost:8080
+      LIVEKIT_API_KEY: devkey
+      LIVEKIT_API_SECRET: secret
+      LIVEKIT_PUBLIC_URL: ws://localhost:7880
+    depends_on:
+      mongo: { condition: service_healthy }
+
+  client:
+    build: ./client
+    ports: ["8080:80"]
+    depends_on: [server]
+
+volumes:
+  mongo_data:

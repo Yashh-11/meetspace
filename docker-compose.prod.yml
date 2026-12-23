@@ -1,0 +1,38 @@
+services:
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile", "caddy_data:/data"]
+    restart: unless-stopped
+
+  client:
+    image: ghcr.io/OWNER/meetspace/client:${TAG}
+    restart: unless-stopped
+
+  server:
+    image: ghcr.io/OWNER/meetspace/server:${TAG}
+    env_file: .env
+    restart: unless-stopped
+    depends_on: [mongo, redis]
+
+  mongo:
+    image: mongo:8
+    volumes: [mongo_data:/data/db]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  livekit:
+    image: livekit/livekit-server
+    command: --config /etc/livekit.yaml
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+    volumes: ["./livekit.yaml:/etc/livekit.yaml"]
+    ports: ["7881:7881", "7882:7882/udp"]
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  caddy_data:
