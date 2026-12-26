@@ -4,7 +4,10 @@ A browser-based video meeting app — create a meeting, share a link, and talk w
 
 **Stack:** React 18 + Vite + Tailwind CSS + Zustand + React Router · Node.js + Express 5 + MongoDB 8 + Mongoose · Socket.IO · native WebRTC (mesh) · JWT in an httpOnly cookie + bcrypt · Zod validation · Vitest + Supertest.
 
- ![alt text](<Screenshot (714).png>) ![alt text](<Screenshot (715).png>) ![alt text](<Screenshot (716).png>) ![alt text](<Screenshot (717).png>) 
+<img width="1920" height="1080" alt="Screenshot (724)" src="https://github.com/user-attachments/assets/170b71dd-cd2f-4612-893d-f3eb13cecfbb" />
+<img width="1920" height="1080" alt="Screenshot (717)" src="https://github.com/user-attachments/assets/28c822f6-963e-400b-aafa-21e732aae08c" />
+<img width="1920" height="1080" alt="Screenshot (715)" src="https://github.com/user-attachments/assets/fadbe220-e321-4aee-809d-0d99c4c977a4" />
+<img width="1920" height="1080" alt="Screenshot (713)" src="https://github.com/user-attachments/assets/6fb98118-c5e1-4470-bfd4-d50e2e5a658a" />
 
 https://drive.google.com/file/d/1LypxcKxrMgbDNOZJJPtlfixkrGSmBbHb/view?usp=sharing
 
